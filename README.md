@@ -19,12 +19,14 @@ Modern full-stack experience for exploring worldwide Air Quality Index (AQI) rea
 ## Backend (`server/`)
 
 ### Tech
+
 - Express 5
 - TypeScript
 - Axios for WAQI HTTP requests
 - Custom LRU cache implementation (`src/cache.ts`)
 
 ### Environment variables
+
 Copy `server/env.example` to `server/.env` and fill in your values:
 
 ```
@@ -54,12 +56,25 @@ Response example:
 ```json
 {
   "source": "cache",
-  "city": { "name": "San Francisco", "geo": [37.774, -122.419], "url": "https://aqicn.org/city/usa/california/san-francisco" },
-  "aqi": { "value": 72, "category": "Moderate", "level": "2", "color": "#FFEB3B" },
+  "city": {
+    "name": "San Francisco",
+    "geo": [37.774, -122.419],
+    "url": "https://aqicn.org/city/usa/california/san-francisco"
+  },
+  "aqi": {
+    "value": 72,
+    "category": "Moderate",
+    "level": "2",
+    "color": "#FFEB3B"
+  },
   "dominantPollutant": "pm25",
   "measurements": [{ "pollutant": "PM25", "value": 72.3 }],
   "attributions": [{ "name": "U.S. EPA", "url": "https://www.airnow.gov/" }],
-  "time": { "local": "2024-11-24 09:00:00", "timezone": "-08:00", "iso": "2024-11-24T17:00:00-08:00" },
+  "time": {
+    "local": "2024-11-24 09:00:00",
+    "timezone": "-08:00",
+    "iso": "2024-11-24T17:00:00-08:00"
+  },
   "forecast": null
 }
 ```
@@ -95,6 +110,7 @@ npm run preview # preview production build
 ## Running the stack locally
 
 1. **Backend**
+
    ```
    cd server
    cp env.example .env
@@ -102,6 +118,7 @@ npm run preview # preview production build
    npm install
    npm run dev
    ```
+
    Server listens on `http://localhost:4000`.
 
 2. **Frontend**
@@ -135,4 +152,3 @@ npm run preview # preview production build
 ## License
 
 MIT (adjust as needed for your organization).
-
